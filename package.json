@@ -24,7 +24,7 @@
     "react-dom": "^18"
   },
   "devDependencies": {
-    "eslint": "^8",
+    "eslint": "^10",
     "eslint-config-next": "15.5.18"
   }
 }

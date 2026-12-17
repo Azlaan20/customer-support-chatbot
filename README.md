@@ -1,25 +1,21 @@
-# Customer Support Chatbot
+# Chat with Support
 
-A support assistant for an AI interview platform, built during the Headstarter AI software engineering fellowship (2024).
-Answers stream token by token from the OpenAI chat API; users can rate answers, and the ratings are stored in Firestore.
+A simulated interview help desk from a 2024 Headstarter AI fellowship project. This independent portfolio demo has no access to company records, official policies or live agents. Try “My mic is silent”, then “Still not working”. Press Enter to send, Shift+Enter for a line break or Stop to cancel. Retry replaces the failed turn. Reset clears the conversation and local ratings.
 
-## Features
+## How it works
 
-- Streaming chat responses through a Next.js API route (`app/api/chat/route.js`) with a fixed system prompt for the support role
-- Input validation on the API route (rejects malformed JSON and non-array message lists)
-- Thumbs-up/down feedback on answers and a rating dialog that writes to Firestore
-- Light and dark theme, built with Material UI
+The Next.js App Router serves a React chat and a same-origin POST /api/chat route. The client keeps up to 20 turns in memory and sends up to four user questions. Each request is JSON such as `{"messages":[{"role":"user","content":"camera"}]}`. The server streams newline-delimited JSON text frames followed by a single `{"done":true}` frame. A missing terminator, invalid UTF-8 or malformed frame makes the reply incomplete. The client preserves the question for retry. The server times out after eight seconds and the client after twelve.
 
-## Run it
+The manually authored guide in lib/support.mjs covers generic practice, camera, audio and connection checks. Demo privacy answers describe the code itself. No external documents or platform procedures are assumed. Replies show their topic and distinguish general guidance from demo instructions. Multiple matches prompt clarification. Unknown or sensitive requests go to the organizer. Keyword matching can miss paraphrases or misunderstand context. A fixed guide keeps the examples inspectable without retrieval infrastructure, LLM costs or untrusted model output. No live AI is available.
 
-```bash
-npm ci
-cp .env.example .env.local   # then fill in the keys
-npm run dev                  # http://localhost:3000
-```
+## Privacy and limits
 
-Environment variables: `OPENAI_API_KEY`, the `NEXT_PUBLIC_FIREBASE_*` web-app settings and, for the weather button, `NEXT_PUBLIC_OPENWEATHER_API_KEY` (see `.env.example`).
+Do not submit private data. Questions travel to the hosting server, which does not store or log chat bodies. The host can process ordinary connection metadata. Ratings are a local interaction demo. Up to 20 random turn IDs and binary votes are written to sessionStorage in this tab. The app confirms only successful writes. No message text is stored with votes. Reload discards chat history and closing the tab normally clears ratings. There is no feedback service, geolocation, Firebase connection or third-party model request.
 
-## Stack
+## Development and release
 
-Next.js (App Router), React, Material UI, OpenAI API, Firebase Firestore.
+Use Node 24 and npm. No environment variables or credentials are required. Run npm ci and npm run dev. For a production check run npm audit, npm run lint, npm test, npm run build, npx playwright install chromium and npm run e2e. Playwright starts a built server on 127.0.0.1 port 3167. Use npm start to serve manually. The Node suite includes handler integration tests, simulated provider errors, answer classification and local timing. Browser tests use real demo replies and inject specific transport failures. No database emulator is required.
+
+GitHub Actions runs checks for pull requests and main pushes. CodeQL uses security and quality queries. Dependabot checks packages and workflows weekly. Review the Vercel preview before merging to main. Use the Next.js preset on Node 24 without paid integrations. Verify send, stop, retry and local ratings. To roll back, promote a verified safe deployment or revert the change through a tested PR. If none exists, pause the demo. Avoid restoring the old unbounded AI route.
+
+A 403 indicates an origin mismatch. Check the browser origin and reverse proxy host. For 429 wait a minute. For interrupted replies retry after reconnecting. If local ratings fail, check tab storage permissions. See SECURITY.md for scope.

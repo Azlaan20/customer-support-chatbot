@@ -213,3 +213,13 @@ footer small {
     gap: 6px;
   }
 }
+
+.mode {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 6px;
+}
+.mode small {
+  flex: 1;
+}

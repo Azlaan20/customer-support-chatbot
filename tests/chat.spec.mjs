@@ -73,3 +73,35 @@ test("no feedback write endpoint", async ({ request }) =>
   expect(
     (await request.post("/api/feedback", { data: { id: "fake" } })).status(),
   ).toBe(404));
+test("device coach streams locally and stays out of guide history", async ({
+  page: p,
+}) => {
+  await p.addInitScript(() =>
+    Object.defineProperty(window, "LanguageModel", {
+      value: {
+        availability: async () => "available",
+        create: async () => ({
+          destroy() {},
+          async *promptStreaming() {
+            yield "Try ";
+            yield "a specific example.";
+          },
+        }),
+      },
+    }),
+  );
+  const requests = [];
+  p.on("request", (r) => {
+    if (r.url().endsWith("/api/chat")) requests.push(r.postData());
+  });
+  await p.goto("/");
+  await btn(p, "Use AI coach").click();
+  await send(p, "private practice question");
+  await expect(p.getByRole("status")).toContainText("specific example");
+  expect(requests).toEqual([]);
+  await btn(p, "Use guide").click();
+  await send(p, "mic");
+  await expect(p.getByRole("status")).toContainText("Audio");
+  expect(requests.length).toBe(1);
+  expect(requests[0]).not.toContain("private");
+});

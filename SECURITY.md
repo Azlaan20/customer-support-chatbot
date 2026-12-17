@@ -7,3 +7,5 @@ The original handler forwarded arbitrary histories to a paid model and disclosed
 Each warm process allows 12 requests per client key per minute, 240 total and 24 simultaneous streams. Requests share a bucket without a Vercel client address. Origin checks and address hints do not authenticate users. Process restarts and multiple instances prevent global enforcement. Hosting limits can still interrupt availability. Never attach a paid provider without authentication, a shared atomic spending cap and explicit approval.
 
 No production secrets are needed. Do not copy historical environment files to Vercel. No Firestore permission changes or data migrations are needed. The browser does not submit feedback to an operator. Keep secrets out of issues and logs.
+
+The optional local AI coach has no tools or credentials. Coach history is excluded from guide requests. Treat AI output as untrusted text. Topic filters are best effort. Never submit sensitive information.

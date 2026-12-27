@@ -2,6 +2,10 @@
 
 A simulated interview help desk from a 2024 Headstarter AI fellowship project. This independent portfolio demo has no access to company records, official policies or live agents. Try “My mic is silent”, then “Still not working”. Press Enter to send, Shift+Enter for a line break or Stop to cancel. Retry replaces the failed turn. Reset clears the conversation and local ratings.
 
+![Chat window with a question about preparation and the reply of the guide](docs/chat.webp)
+
+*The public demo.*
+
 ## How it works
 
 The Next.js App Router serves a React chat and a same-origin POST /api/chat route. The client keeps up to 20 turns in memory and sends up to four user questions. Each request is JSON such as `{"messages":[{"role":"user","content":"camera"}]}`. The server streams newline-delimited JSON text frames followed by a single `{"done":true}` frame. A missing terminator, invalid UTF-8 or malformed frame makes the reply incomplete. The client preserves the question for retry. The server times out after eight seconds and the client after twelve.
@@ -19,3 +23,7 @@ Use Node 24 and npm. No environment variables or credentials are required. Run n
 GitHub Actions runs checks for pull requests and main pushes. CodeQL uses security and quality queries. Dependabot checks packages and workflows weekly. Review the Vercel preview before merging to main. Use the Next.js preset on Node 24 without paid integrations. Verify send, stop, retry and local ratings. To roll back, promote a verified safe deployment or revert the change through a tested PR. If none exists, pause the demo. Avoid restoring the old unbounded AI route.
 
 A 403 indicates an origin mismatch. Check the browser origin and reverse proxy host. For 429 wait a minute. For interrupted replies retry after reconnecting. If local ratings fail, check tab storage permissions. See SECURITY.md for scope.
+
+## Licence
+
+No licence has been chosen. Please ask before reusing the code.
